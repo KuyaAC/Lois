@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Special For You 🥑</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --avocado-dark: #2d4a22;
+        --avocado-mid: #4a7c3f;
+        --avocado-bright: #6aab5e;
+        --avocado-light: #a8cc9c;
+        --avocado-pale: #d6eacc;
+        --avocado-cream: #f5f0e8;
+        --avocado-pit: #8b5e3c;
+        --avocado-pit-light: #c49a6c;
+        --text-dark: #1e3318;
+        --text-mid: #3a5c30;
+        --white: #fffef8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: var(--avocado-cream);
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      /* ===== PAGES ===== */
+      .page {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+        transform: translateY(30px);
+        overflow-y: auto;
+      }
+      .page.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateY(0);
+      }
+      .page.exit {
+        opacity: 0;
+        transform: translateY(-30px);
+        pointer-events: none;
+      }
+
+      /* ===== BACKGROUND BLOBS ===== */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.35;
+        z-index: 0;
+        animation: blobFloat 8s ease-in-out infinite alternate;
+      }
+      .blob-1 {
+        width: 400px;
+        height: 400px;
+        background: var(--avocado-bright);
+        top: -100px;
+        left: -100px;
+      }
+      .blob-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--avocado-light);
+        bottom: -80px;
+        right: -80px;
+        animation-delay: -3s;
+      }
+      .blob-3 {
+        width: 200px;
+        height: 200px;
+        background: var(--avocado-pale);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: -5s;
+      }
+      @keyframes blobFloat {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(20px, 20px) scale(1.05);
+        }
+      }
+
+      /* ===== FLOATING LEAVES ===== */
+      .leaves {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .leaf {
+        position: absolute;
+        font-size: 1.5rem;
+        opacity: 0.25;
+        animation: leafDrift linear infinite;
+      }
+      @keyframes leafDrift {
+        0% {
+          transform: translateY(110vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.25;
+        }
+        90% {
+          opacity: 0.25;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* ===== CARD ===== */
+      .card {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 254, 248, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1.5px solid rgba(106, 171, 94, 0.3);
+        border-radius: 28px;
+        padding: 48px 40px;
+        max-width: 520px;
+        width: 100%;
+        text-align: center;
+        box-shadow:
+          0 20px 60px rgba(45, 74, 34, 0.15),
+          0 4px 16px rgba(45, 74, 34, 0.08);
+      }
+
+      /* ===== PAGE 1 ===== */
+      .avo-icon {
+        font-size: 5rem;
+        display: block;
+        margin-bottom: 16px;
+        animation: avoBounce 2.5s ease-in-out infinite;
+      }
+      @keyframes avoBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+          transform: translateY(-12px) rotate(5deg);
+        }
+      }
+
+      .greeting-tag {
+        display: inline-block;
+        background: var(--avocado-pale);
+        color: var(--avocado-mid);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+        border: 1px solid var(--avocado-light);
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 6vw, 3rem);
+        color: var(--avocado-dark);
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+      h1 em {
+        color: var(--avocado-mid);
+        font-style: italic;
+      }
+
+      .sub {
+        font-size: 1rem;
+        color: var(--text-mid);
+        line-height: 1.6;
+        margin-bottom: 36px;
+        font-weight: 300;
+      }
+
+      /* ===== BUTTON ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--avocado-dark);
+        color: var(--white);
+        font-family: "Lato", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 16px 36px;
+        border-radius: 100px;
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          transform 0.2s,
+          box-shadow 0.25s;
+        box-shadow: 0 6px 24px rgba(45, 74, 34, 0.28);
+      }
+      .btn:hover {
+        background: var(--avocado-mid);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba(45, 74, 34, 0.35);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      /* ===== PAGE 2 - LETTER ===== */
+      .letter-header {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.5rem, 5vw, 2.2rem);
+        color: var(--avocado-dark);
+        margin-bottom: 6px;
+      }
+      .letter-date {
+        font-size: 0.8rem;
+        color: var(--avocado-bright);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+        font-weight: 700;
+      }
+      .divider {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--avocado-light),
+          var(--avocado-bright)
+        );
+        border-radius: 4px;
+        margin: 0 auto 24px;
+      }
+      .letter-body {
+        font-size: 0.97rem;
+        line-height: 1.85;
+        color: var(--text-dark);
+        text-align: left;
+        margin-bottom: 28px;
+        font-weight: 300;
+      }
+      .letter-body p {
+        margin-bottom: 16px;
+      }
+      .letter-body p:last-child {
+        margin-bottom: 0;
+      }
+      .letter-body strong {
+        color: var(--avocado-dark);
+        font-weight: 700;
+      }
+      .letter-sig {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--avocado-mid);
+        text-align: right;
+      }
+
+      /* scroll inside card on page 2 */
+      #page2 .card {
+        max-height: 90vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--avocado-light) transparent;
+      }
+
+      /* ===== PAGE 3 ===== */
+      .heart-burst {
+        font-size: 4rem;
+        display: block;
+        margin-bottom: 12px;
+        animation: heartPulse 1.2s ease-in-out infinite;
+      }
+      @keyframes heartPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+        color: var(--avocado-dark);
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
+
+      .prompt-sub {
+        font-size: 0.95rem;
+        color: var(--text-mid);
+        margin-bottom: 36px;
+        font-weight: 300;
+        line-height: 1.6;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-yes {
+        background: var(--avocado-dark);
+        font-size: 1.1rem;
+        padding: 18px 48px;
+      }
+      .btn-yes:hover {
+        background: var(--avocado-mid);
+      }
+
+      .btn-no {
+        background: transparent;
+        color: var(--avocado-mid);
+        border: 2px solid var(--avocado-light);
+        font-family: "Lato", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 16px 32px;
+        border-radius: 100px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.15s;
+        position: relative;
+      }
+      .btn-no:hover {
+        background: var(--avocado-pale);
+      }
+
+      /* ===== YES CELEBRATION ===== */
+      .celebration {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        animation: celebFade 0.6s ease forwards;
+      }
+      @keyframes celebFade {
+        from {
+          opacity: 0;
+          transform: scale(0.85);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .celebration h2 {
+        color: var(--avocado-mid);
+      }
+      .celebration p {
+        font-size: 1rem;
+        color: var(--text-mid);
+        line-height: 1.6;
+      }
+
+      .confetti-row {
+        font-size: 2rem;
+        letter-spacing: 0.2em;
+      }
+
+      /* ===== PROGRESS DOTS ===== */
+      .dots {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--avocado-light);
+        transition:
+          background 0.4s,
+          transform 0.4s;
+      }
+      .dot.active {
+        background: var(--avocado-dark);
+        transform: scale(1.3);
+      }
+
+      /* ===== MOBILE ===== */
+      @media (max-width: 480px) {
+        .card {
+          padding: 36px 24px;
+          border-radius: 22px;
+        }
+        .btn-group {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn-yes,
+        .btn-no {
+          width: 100%;
+          text-align: center;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background atmosphere -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="leaves" id="leaves"></div>
+
+    <!-- Progress dots -->
+    <div class="dots">
+      <div class="dot active" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+
+    <!-- ===== PAGE 1: GREETING ===== -->
+    <div class="page active" id="page1">
+      <div class="card">
+        <span class="avo-icon">🥑</span>
+        <div class="greeting-tag">A little something for you</div>
+        <h1>Hi, <em>Lois.</em><br />Yes, you.</h1>
+        <p class="sub">
+          I've been wanting to say something for a while now —<br />
+          something that takes a little courage to put into words.<br />
+          <strong>I made this just for you.</strong>
+        </p>
+        <button class="btn" onclick="goTo(2)">I'm curious ✨</button>
+      </div>
+    </div>
+
+    <!-- ===== PAGE 2: SWEET MESSAGE ===== -->
+    <div class="page" id="page2">
+      <div class="card">
+        <div class="letter-header">A Letter For You 💌</div>
+        <div class="letter-date">From my heart</div>
+        <div class="divider"></div>
+        <div class="letter-body">
+          <p>
+            Hi Lois! aaaa!! diko branding to! But for <strong>you</strong> why
+            not..
+          </p>
+          <p>
+            Ang cute lang isipin na parang ang bilis lang ng panahon and ang
+            dami na agad nangyari between us. To be honest hindi ko in-expect na
+            yung message ni ivonne na "Allen reto kita"(<i
+              >na hindi ko pa alam noon na may iba papala syang friend</i
+            >) will lead to something this <strong>beautiful</strong>. But here
+            we are enjoying each other's company. Dibaa? HAHAHA
+          </p>
+          <p>
+            Being around you feels like being in the warmest, safest place. You
+            make me want to be a better person — not because you ask me to, but
+            because <strong>you inspire me</strong> simply by being who you are.
+            (<i>which i love</i>)
+          </p>
+          <p>
+            I love how you it feels like i can be my true self around you — the
+            childish, awkward, sometimes weird version of me. And still lagi
+            mong sinasabi na tanggap mo ako for who i am.
+          </p>
+          <p>
+            So if hindi pa super obvious —
+            <strong>I really like you alot.</strong> And I like to spend more
+            time with you, get to know you better, but this time not as someone
+            na hindi alam kung ano ba talaga sya sa bohai ni Lois(<i
+              >ay ang drama</i
+            >🤧).
+            <!-- And i want to spend more time with you, get to know you better, and i want to be your partner in this called life. -->
+          </p>
+          <p>
+            So to clear things up.. Para no more friendzone, tropazone, kuyazone
+            or whatever 🙄
+          </p>
+
+          <p>
+            I want to <strong>"formally"</strong> ask you.... <br />(<i
+              >akala mo diko nadinig yon hah!</i
+            >😝)
+          </p>
+        </div>
+        <div class="letter-sig">— Allen Carl Delas Alas</div>
+        <br />
+        <button
+          class="btn"
+          onclick="goTo(3)"
+          style="width: 100%; justify-content: center"
+        >
+          Keep going
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== PAGE 3: THE QUESTION ===== -->
+    <div class="page" id="page3">
+      <div class="card">
+        <!-- Question view -->
+        <div id="question-view">
+          <span class="heart-burst">💚💚💚</span>
+          <h2>So… can i be your boyfriend?🤔</h2>
+          <p class="prompt-sub">
+            No pressure (<i>AWA nalangg!! EME HAHAHAA</i>😝)<br />
+            Kabado yan syaa😬
+          </p>
+          <div class="btn-group">
+            <button class="btn btn-yes" onclick="sayYes()">Yes! 💚</button>
+            <button class="btn-no" id="noBtn" onclick="moveNo()">No</button>
+          </div>
+        </div>
+
+        <!-- Celebration view -->
+        <div class="celebration" id="celebration-view">
+          <!-- <div class="confetti-row">🎉🎉🎉🎉🎉🎉🎉🎉</div> -->
+          <h2>Nice Choice btw.😝</h2>
+          <p>
+            Soo.. Kelan ang kasal? HAHAHA eme.<br />
+            Thank you for saying yes — i won't waste this opportunity.<br />
+            <strong>I love you, Lois. 💚</strong>
+          </p>
+          <!-- <div class="confetti-row">🎉🎉🎉🎉🎉🎉🎉🎉</div> -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Floating leaves
+      const emojis = ["🌿", "🍃", "🥑", "💚", "✨"];
+      const leavesEl = document.getElementById("leaves");
+      for (let i = 0; i < 18; i++) {
+        const l = document.createElement("div");
+        l.className = "leaf";
+        l.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        l.style.left = Math.random() * 100 + "vw";
+        l.style.animationDuration = 10 + Math.random() * 14 + "s";
+        l.style.animationDelay = Math.random() * 12 + "s";
+        l.style.fontSize = 1 + Math.random() * 1.2 + "rem";
+        leavesEl.appendChild(l);
+      }
+
+      // Page navigation
+      let current = 1;
+      function goTo(n) {
+        const cur = document.getElementById("page" + current);
+        cur.classList.remove("active");
+        cur.classList.add("exit");
+        setTimeout(() => cur.classList.remove("exit"), 900);
+
+        document.getElementById("d" + current).classList.remove("active");
+        current = n;
+
+        const next = document.getElementById("page" + current);
+        setTimeout(() => {
+          next.classList.add("active");
+          document.getElementById("d" + n).classList.add("active");
+        }, 150);
+      }
+
+      // No button dodge — stays in the center zone of the screen
+      const noBtn = document.getElementById("noBtn");
+      function moveNo() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rect = noBtn.getBoundingClientRect();
+
+        // Center zone: middle 50% of width, middle 60% of height
+        const zoneW = vw * 0.5;
+        const zoneH = vh * 0.6;
+        const zoneX = (vw - zoneW) / 2;
+        const zoneY = (vh - zoneH) / 2;
+
+        let rx, ry;
+        let attempts = 0;
+        do {
+          rx = zoneX + Math.random() * zoneW;
+          ry = zoneY + Math.random() * zoneH;
+          attempts++;
+        } while (
+          attempts < 20 &&
+          Math.abs(rx - rect.left) < 120 &&
+          Math.abs(ry - rect.top) < 60
+        );
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = rx + "px";
+        noBtn.style.top = ry + "px";
+        noBtn.style.transform = "translate(-50%, -50%)";
+        noBtn.style.zIndex = "999";
+        noBtn.style.transition =
+          "left 0.3s cubic-bezier(0.34,1.56,0.64,1), top 0.3s cubic-bezier(0.34,1.56,0.64,1)";
+      }
+
+      // Yes!
+      function sayYes() {
+        document.getElementById("question-view").style.display = "none";
+        const cel = document.getElementById("celebration-view");
+        cel.style.display = "flex";
+        launchConfetti();
+      }
+
+      // Simple emoji confetti
+      function launchConfetti() {
+        const pieces = ["🥑", "💚", "✨", "🌿", "🫶", "💫", "🎉"];
+        for (let i = 0; i < 30; i++) {
+          const el = document.createElement("div");
+          el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+          el.style.cssText = `
+        position:fixed;
+        left:${Math.random() * 100}vw;
+        top:-40px;
+        font-size:${1.2 + Math.random()}rem;
+        pointer-events:none;
+        z-index:9999;
+        animation: fall ${1.5 + Math.random() * 2}s ease forwards;
+        animation-delay:${Math.random() * 1.5}s;
+      `;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5000);
+        }
+      }
+
+      const style = document.createElement("style");
+      style.textContent = `
+    @keyframes fall {
+      0%   { transform:translateY(0) rotate(0deg); opacity:1; }
+      100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
+    }
+  `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
